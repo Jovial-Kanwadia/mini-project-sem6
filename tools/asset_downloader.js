@@ -1,12 +1,12 @@
 // list video quality:youtube-dl -F 'http://www.youtube.com/watch?v=P9pzm5b6FFY'
 
-const data = require("./handmade.json")
+const data = require("./engine_config.json")
 
 let result = `@echo off
 `
 
 const target = data
-  .filter(item => /Handmade Hero Day 130/.test(item.title))
+  .filter(item => /Engine Assets v1.0/.test(item.title))
 
 for(let item of target) {
   result += `REM ${item.title}\n`

@@ -1,9 +1,9 @@
-#ifndef HANDMADE_H
-#define HANDMADE_H
+#ifndef ENGINE_CORE_H
+#define ENGINE_CORE_H
 
-#include "handmade_platform.h"
-#include "handmade_intrinsic.h"
-#include "handmade_math.h"
+#include "platform.h"
+#include "intrinsics.h"
+#include "engine_math.h"
 
 #define PI32 3.14159265359
 
@@ -60,10 +60,10 @@ ZeroSize(void *ptr, size_t size)
 
 #define ZeroStruct(instance) ZeroSize(&(instance), sizeof(instance))
 
-#include "handmade_world.h"
-#include "handmade_entity.h"
-#include "handmade_sim_region.h"
-#include "handmade_render_group.h"
+#include "world.h"
+#include "entity_system.h"
+#include "physics.h"
+#include "renderer.h"
 
 struct hero_bitmaps {
   loaded_bitmap head;

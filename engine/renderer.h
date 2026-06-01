@@ -1,5 +1,5 @@
-#ifndef HANDMADE_RENDER_GROUP_H
-#define HANDMADE_RENDER_GROUP_H
+#ifndef ENGINE_RENDERER_H
+#define ENGINE_RENDERER_H
 
 /*
   1) Y always goes upward, X to the right

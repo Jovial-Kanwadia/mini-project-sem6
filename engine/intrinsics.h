@@ -1,5 +1,5 @@
-#ifndef HANDMADE_INTRINSIC_H
-#define HANDMADE_INTRINSIC_H
+#ifndef ENGINE_INTRINSICS_H
+#define ENGINE_INTRINSICS_H
 
 #include "math.h"
 

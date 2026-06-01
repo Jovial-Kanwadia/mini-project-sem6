@@ -1,5 +1,5 @@
-#ifndef HANDMADE_RANDOM_H
-#define HANDMADE_RANDOM_H
+#ifndef ENGINE_RANDOM_H
+#define ENGINE_RANDOM_H
 
 #define MAX_RANDOM_NUM 100
 #define MIN_RANDOM_NUM 1

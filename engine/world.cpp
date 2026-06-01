@@ -1,4 +1,4 @@
-#include "handmade_world.h"
+#include "world.h"
 
 inline world_position
 NullPosition()

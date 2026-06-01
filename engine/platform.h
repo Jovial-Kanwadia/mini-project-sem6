@@ -1,5 +1,5 @@
-#ifndef HANDMADE_PLATFORM_H
-#define HANDMADE_PLATFORM_H
+#ifndef ENGINE_PLATFORM_H
+#define ENGINE_PLATFORM_H
 
 #include <stdint.h>
 #include <limits.h>
@@ -19,11 +19,11 @@ typedef double f64;
 #define REAL32_MAX FLT_MAX
 
 /*
-  HANDMADE_INTERNAL:
+  ENGINE_INTERNAL:
     0: public build
     1: internal build
 
-  HANDMADE_SLOW:
+  ENGINE_SLOW:
     1: slow code allowed
     0: no slow code
 */
@@ -55,7 +55,7 @@ typedef double f64;
 #define Align16(val) ((val + 15) & ~15)
 #define Align4(val) ((val + 3) & ~3)
 
-#ifdef HANDMADE_SLOW
+#ifdef ENGINE_SLOW
 #define Assert(expression)                                                     \
   if(!(expression)) {                                                          \
     *(int *)0 = 0;                                                             \
@@ -148,7 +148,7 @@ struct game_input {
   game_controller_input controllers[5];
 };
 
-#ifdef HANDMADE_INTERNAL
+#ifdef ENGINE_INTERNAL
 struct debug_read_file_result {
   u32 size;
   void *memory;

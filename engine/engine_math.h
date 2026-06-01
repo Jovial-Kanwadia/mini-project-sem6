@@ -1,5 +1,5 @@
-#ifndef HANDMADE_MATH_H
-#define HANDMADE_MATH_H
+#ifndef ENGINE_MATH_H
+#define ENGINE_MATH_H
 
 //
 // v2

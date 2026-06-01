@@ -1,5 +1,5 @@
-#ifndef HANDMADE_WORLD_H
-#define HANDMADE_WORLD_H
+#ifndef ENGINE_WORLD_H
+#define ENGINE_WORLD_H
 
 #define TILES_PER_CHUNK 8
 

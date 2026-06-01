@@ -3,8 +3,8 @@
 #include <dsound.h>
 #include <stdio.h>
 
-#include "handmade_platform.h"
-#include "win32_handmade.h"
+#include "platform.h"
+#include "platform_win32.h"
 
 // Function Types
 #define XINPUT_GET_STATE(name)                                                 \
@@ -40,7 +40,7 @@ global_variable bool32 globalShowCursor;
 internal void
 HandleDebugCounters(game_memory *memory)
 {
-#if HANDMADE_INTERNAL
+#if ENGINE_INTERNAL
   OutputDebugStringA("=== Debug Cycle Counter ===\n");
   for(i32 i = 0; i < ArrayCount(memory->counters); i++) {
     debug_cycle_counter *counter = memory->counters + i;
@@ -182,7 +182,7 @@ Win32GetReplayInputFilePath(win32_state *state,
   int filePathSize)
 {
   char fileName[30];
-  sprintf_s(fileName, sizeof(fileName), "handmade_input_%d.hmi", index);
+  sprintf_s(fileName, sizeof(fileName), "engine_input_%d.hmi", index);
   Win32BuildPathInExeDir(state,
     fileName,
     int(strlen(fileName)),
@@ -1176,7 +1176,7 @@ WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, int showCmd)
 
   Win32CompleteAllWork(&queue);
 
-#if HANDMADE_INTERNAL
+#if ENGINE_INTERNAL
   globalShowCursor = true;
 #endif
   bool32 sleepIsGranular = timeBeginPeriod(1) == TIMERR_NOERROR;
@@ -1193,13 +1193,13 @@ WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, int showCmd)
   WindowClass.lpfnWndProc = Win32MainWindowCallback;
   WindowClass.hInstance = instance;
   WindowClass.hCursor = LoadCursor(0, IDC_ARROW);
-  WindowClass.lpszClassName = "HandmadeHeroWindowClass";
+  WindowClass.lpszClassName = "GameEngineWindowClass";
 
   if(RegisterClass(&WindowClass)) {
     thread_context thread = {};
     HWND window = CreateWindowEx(0,
-      "HandmadeHeroWindowClass",
-      "Handmade Hero",
+      "GameEngineWindowClass",
+      "GameEngine",
       WS_OVERLAPPEDWINDOW | WS_VISIBLE,
       CW_USEDEFAULT,
       CW_USEDEFAULT,
@@ -1237,7 +1237,7 @@ WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, int showCmd)
       memory.debugPlatformFreeFileMemory = DebugPlatformFreeFileMemory;
       memory.permanentStorageSize = Megabytes(64);
       memory.transientStorageSize = Megabytes(200);
-#ifdef HANDMADE_INTERNAL
+#ifdef ENGINE_INTERNAL
       LPVOID baseAddress = (LPVOID)Terabytes(2);
 #else
       LPVOID baseAddress = 0;
@@ -1290,7 +1290,7 @@ WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, int showCmd)
 #endif
         Win32GetExePath(&win32State);
 
-        char gameDLLName[] = "handmade.dll";
+        char gameDLLName[] = "engine.dll";
         char gameDLLPath[WIN32_MAX_PATH];
         Win32BuildPathInExeDir(&win32State,
           gameDLLName,
@@ -1298,7 +1298,7 @@ WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, int showCmd)
           gameDLLPath,
           sizeof(gameDLLPath));
 
-        char gameTempDLLName[] = "handmade_temp.dll";
+        char gameTempDLLName[] = "engine_temp.dll";
         char gameTempDLLPath[WIN32_MAX_PATH];
         Win32BuildPathInExeDir(&win32State,
           gameTempDLLName,

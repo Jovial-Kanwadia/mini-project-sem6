@@ -1,9 +1,9 @@
-#include "handmade.h"
-#include "handmade_render_group.cpp"
-#include "handmade_random.h"
-#include "handmade_world.cpp"
-#include "handmade_entity.cpp"
-#include "handmade_sim_region.cpp"
+#include "core.h"
+#include "renderer.cpp"
+#include "random.h"
+#include "world.cpp"
+#include "entity_system.cpp"
+#include "physics.cpp"
 
 internal v2
 FromTopDownAlign(loaded_bitmap *bitmap, i32 alignX, i32 topDownAlignY)
@@ -569,7 +569,7 @@ InitializeWorld(game_world *world, f32 typicalFloorHeight, v3 chunkDimInMeters)
   world->chunkDimInMeters = chunkDimInMeters;
 }
 
-#if HANDMADE_INTERNAL
+#if ENGINE_INTERNAL
 game_memory *debugGlobalMemory;
 #endif
 
@@ -578,7 +578,7 @@ extern "C" GAME_UPDATE_VIDEO(GameUpdateVideo)
   PlatformAddEntry = memory->platformAddEntry;
   PlatformCompleteAllWork = memory->platformCompleteAllWork;
 
-#if HANDMADE_INTERNAL
+#if ENGINE_INTERNAL
   debugGlobalMemory = memory;
 #endif
   BEGIN_TIMED_BLOCK(GameUpdateVideo);

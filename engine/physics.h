@@ -1,5 +1,5 @@
-#ifndef HANDMADE_SIM_REGION_H
-#define HANDMADE_SIM_REGION_H
+#ifndef ENGINE_PHYSICS_H
+#define ENGINE_PHYSICS_H
 
 struct move_spec {
   bool32 unitddP;

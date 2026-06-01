@@ -1,4 +1,4 @@
-#ifndef WIN32_HANDMADE_H
+#ifndef WIN32_ENGINE_CORE_H
 
 struct win32_offscreen_buffer {
   // Pixels are alwasy 32-bits wide, memory Order BB GG RR XX, 0xXXRRGGBB
@@ -62,5 +62,5 @@ struct win32_state {
   int exeDirLength;
 };
 
-#define WIN32_HANDMADE_H
+#define WIN32_ENGINE_CORE_H
 #endif

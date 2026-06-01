@@ -1,2 +1,14 @@
 .DS_Store
 .tags
+*.o
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+my_game
+build/
+*.map
+lock.tmp
